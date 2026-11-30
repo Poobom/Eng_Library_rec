@@ -1,0 +1,22 @@
+# 비밀값 / 환경
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# 생성 데이터 (DB, 표지, 임베딩, 로그) — 저장소에 올리지 않음
+data/
+
+# 원본·수집 데이터 — 공개 저장소에 올리지 않음
+#  - seeds/raw/: 공공데이터 원본 CSV (공공데이터포털·정보나루에서 직접 내려받기)
+#  - seeds/*.csv: 원본에서 만든 카탈로그와 서점 수집 목록 (app.catalog로 다시 생성)
+seeds/raw/
+seeds/*.csv
+!seeds/classics.csv
+app/import_tongbang.py
+
+# 실험 결과·내부 문서
+eval/results/
+eval/gold_draft.jsonl
+docs/*
+!docs/tech-stack.html

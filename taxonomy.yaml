@@ -1,0 +1,88 @@
+# 태그 체계 v2 (2026-11-25: 노래책·파닉스·사이트워드 추가) — 태깅 프롬프트, pydantic 스키마, UI 라벨의 단일 출처.
+# 각 값: id(영문, 스키마에 사용) → ko(한국어 라벨), desc(LLM에게 주는 정의/경계 사례)
+version: 2
+
+# 단일 선택 차원
+single:
+  age_band:
+    "0-3": {ko: "0~3세", desc: "Board books, very few words, concepts, touch/peek. Toddlers."}
+    "4-6": {ko: "4~6세", desc: "Classic picture books read aloud to preschool/kindergarten children."}
+    "7-9": {ko: "7~9세", desc: "Longer picture books, early readers, early chapter books for early elementary."}
+  reading_mode:
+    read_aloud: {ko: "읽어주기", desc: "Mainly meant to be read TO the child by an adult."}
+    independent: {ko: "혼자 읽기", desc: "Designed for beginning readers to read themselves (leveled readers, controlled vocabulary)."}
+  level_band:
+    "1": {ko: "1단계 (아주 쉬움)", desc: "1-2 short sentences per page, high-frequency words, heavy repetition. Readable by a child who just learned the alphabet. ~AR 0.5-1.5."}
+    "2": {ko: "2단계 (쉬움)", desc: "Simple sentences, some new vocabulary. ~AR 1.5-2.5."}
+    "3": {ko: "3단계 (보통)", desc: "Rich vocabulary, longer sentences typical of read-aloud picture books. ~AR 2.5-3.5."}
+    "4": {ko: "4단계 (어려움)", desc: "Dense text, literary language, or early chapter book. ~AR 3.5+."}
+  text_amount:
+    low: {ko: "글밥 적음", desc: "Under ~200 words total, or a few words per page."}
+    medium: {ko: "글밥 보통", desc: "Roughly 200-800 words."}
+    high: {ko: "글밥 많음", desc: "More than ~800 words, or chapters."}
+  format:
+    picture_book: {ko: "그림책", desc: "Standard 32-48 page illustrated story."}
+    board_book: {ko: "보드북", desc: "Thick cardboard pages for babies/toddlers."}
+    leveled_reader: {ko: "리더스", desc: "Part of a leveled reading series (e.g. I Can Read, Elephant & Piggie)."}
+    early_chapter: {ko: "얼리 챕터북", desc: "Short chapters with illustrations for newly fluent readers."}
+    nonfiction: {ko: "논픽션 그림책", desc: "Informational content (animals, science, biography)."}
+  color_palette:
+    pastel: {ko: "파스텔톤", desc: "Soft, light, muted colors."}
+    vivid: {ko: "선명한 색감", desc: "Bright, saturated, high-contrast colors."}
+    earthy: {ko: "자연스러운 톤", desc: "Warm browns, greens, natural muted tones."}
+    monochrome: {ko: "흑백/단색", desc: "Black and white or one or two colors."}
+
+# 다중 선택 차원 (각 항목은 evidence/confidence와 함께 저장)
+multi:
+  themes:
+    family: {ko: "가족", desc: "Parents, siblings, grandparents, new baby."}
+    friendship: {ko: "우정", desc: "Making or keeping friends, sharing, conflict between friends."}
+    emotions: {ko: "감정", desc: "Naming/handling feelings: anger, sadness, fear, jealousy."}
+    bedtime: {ko: "잠자리", desc: "Going to sleep, night, calm wind-down story."}
+    school: {ko: "학교/유치원", desc: "First day of school, classroom, teachers."}
+    nature_seasons: {ko: "자연/계절", desc: "Weather, seasons, plants, the outdoors."}
+    animals: {ko: "동물", desc: "Animals are central (as characters or subject)."}
+    dinosaurs: {ko: "공룡", desc: "Dinosaurs appear prominently."}
+    vehicles: {ko: "탈것", desc: "Cars, trucks, trains, planes, boats."}
+    food: {ko: "음식", desc: "Eating, cooking, picky eating."}
+    diversity: {ko: "다양성/포용", desc: "Different cultures, abilities, appearances; acceptance."}
+    courage: {ko: "용기/도전", desc: "Overcoming fear, trying something new, perseverance."}
+    self_identity: {ko: "자존감/나다움", desc: "Being yourself, self-acceptance, growing up."}
+    kindness: {ko: "친절/배려", desc: "Helping others, empathy, generosity."}
+    imagination: {ko: "상상력/판타지", desc: "Imaginary worlds, magic, dreams, pretend play."}
+    humor: {ko: "유머", desc: "The main point is to be funny/silly."}
+    concepts: {ko: "개념학습", desc: "Counting, colors, shapes, alphabet, opposites."}
+    loss_grief: {ko: "이별/상실", desc: "Death, moving away, saying goodbye."}
+    manners_habits: {ko: "생활습관", desc: "Potty, brushing teeth, manners, sharing toys."}
+    science_world: {ko: "과학/세상", desc: "How things work, space, the body, world facts."}
+  protagonist:
+    child: {ko: "아이", desc: "Human child protagonist."}
+    animal: {ko: "동물", desc: "Animal protagonist (anthropomorphic or not)."}
+    monster_fantasy: {ko: "괴물/판타지 존재", desc: "Monsters, dragons, aliens, magical beings."}
+    object: {ko: "사물", desc: "Crayons, vehicles, food or other objects as characters."}
+    adult: {ko: "어른", desc: "Adult human protagonist (e.g. biographies)."}
+  mood:
+    warm: {ko: "따뜻한", desc: "Cozy, affectionate, comforting."}
+    funny: {ko: "웃긴", desc: "Silly, laugh-out-loud."}
+    calm: {ko: "잔잔한", desc: "Quiet, gentle, soothing."}
+    adventurous: {ko: "모험적인", desc: "Journeys, excitement, action."}
+    a_bit_scary: {ko: "살짝 무서운", desc: "Mild suspense or spookiness, still child-safe."}
+    touching: {ko: "감동적인", desc: "Emotionally moving, bittersweet."}
+  language_features:
+    repetition: {ko: "반복 문장", desc: "Repeated refrains or patterned sentences."}
+    rhyme: {ko: "라임", desc: "Rhyming text."}
+    dialogue: {ko: "대화체", desc: "Told mostly through speech bubbles or dialogue."}
+    wordless: {ko: "글 없는 그림책", desc: "Few or no words."}
+    interactive: {ko: "참여형", desc: "Asks the reader to act, guess, lift flaps, shout."}
+    sing_along: {ko: "노래책", desc: "Text is a song or chant meant to be sung (nursery rhymes, songs set to a known tune, e.g. Wheels on the Bus)."}
+    phonics: {ko: "파닉스", desc: "Deliberately built around letter-sound patterns (word families, -at/-ig words, decodable text)."}
+    sight_words: {ko: "사이트워드", desc: "Controlled vocabulary of high-frequency sight words (the, is, see, can), typical of early leveled readers."}
+  art_style:
+    watercolor: {ko: "수채화", desc: "Soft washes, transparent layered paint."}
+    pencil_crayon: {ko: "연필/크레용", desc: "Visible pencil, crayon or pastel strokes."}
+    collage: {ko: "콜라주", desc: "Cut/painted paper, mixed media pieces (e.g. Eric Carle)."}
+    digital_flat: {ko: "디지털 플랫", desc: "Clean digital shapes, flat colors, modern graphic look."}
+    printmaking: {ko: "판화", desc: "Woodcut, linocut, block-print textures."}
+    painterly: {ko: "회화풍", desc: "Gouache/acrylic/oil, rich painted textures, realistic depth."}
+    cartoon: {ko: "만화풍", desc: "Simple outlines, exaggerated expressions, comic look."}
+    line_minimal: {ko: "선화/미니멀", desc: "Spare ink line drawings, lots of white space."}
